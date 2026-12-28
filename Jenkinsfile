@@ -1,14 +1,15 @@
 pipeline {
-    agent {
-        node {
-            label "linux && java21"
-        }
-    }
+    agent none
     tools {
         jdk "JDK11"
     }
     stages {
         stage("Build") {
+            agent {
+                node {
+                    label "linux && java11"
+                }
+            }
             steps {
                 script {
                     def data = [
@@ -23,6 +24,11 @@ pipeline {
             }
         }
         stage("Test") {
+            agent {
+                node {
+                    label "linux && java11"
+                }
+            }
             steps {
                 echo("Start Test")
                 sh("./mvnw test")
@@ -30,6 +36,11 @@ pipeline {
             }
         }
         stage("Deploy") {
+            agent {
+                node {
+                    label "linux && java11"
+                }
+            }
             steps {
                 echo("Hello Deploy 1")
                 sleep(5)
