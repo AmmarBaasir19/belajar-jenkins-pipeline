@@ -7,7 +7,7 @@ pipeline {
         stage("Build") {
             agent {
                 node {
-                    label "linux && java11"
+                    label "linux && java21"
                 }
             }
             steps {
@@ -26,7 +26,7 @@ pipeline {
         stage("Test") {
             agent {
                 node {
-                    label "linux && java11"
+                    label "linux && java21"
                 }
             }
             steps {
@@ -38,7 +38,7 @@ pipeline {
         stage("Deploy") {
             agent {
                 node {
-                    label "linux && java11"
+                    label "linux && java21"
                 }
             }
             steps {
