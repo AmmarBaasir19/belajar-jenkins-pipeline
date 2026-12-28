@@ -4,6 +4,9 @@ pipeline {
             label "linux && java21"
         }
     }
+    tools {
+        jdk "JDK11"
+    }
     stages {
         stage("Build") {
             steps {
