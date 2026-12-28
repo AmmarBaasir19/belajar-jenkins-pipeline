@@ -11,19 +11,18 @@ pipeline {
             }
         }
     }
-}
-
-post {
-    always {
-        echo " i will always says Hello Again"
-    }
-    success {
-        echo "Yay,  I am Success"
-    }
-    failure {
-        echo "Oh no, Failure"
-    }
-    cleanup {
-        echo "Don't care success or error"
+    post {
+        always {
+            echo "i will always says Hello Again"
+        }
+        success {
+            echo "Yay,  I am Success"
+        }
+        failure {
+            echo "Oh no, Failure"
+        }
+        cleanup {
+            echo "Don't care success or error"
+        }
     }
 }
