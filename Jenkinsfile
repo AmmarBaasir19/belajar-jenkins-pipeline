@@ -16,7 +16,6 @@ pipeline {
                         "lastName": "Baasir"
                     ]
                     writeJSON(file: "data.json", json:data)
-                    }
                 }
                 echo("Start Build")
                 sh("./mvnw clean compile test-compile")
