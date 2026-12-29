@@ -28,6 +28,7 @@ pipeline {
                 echo("Finish Build")
                 echo("App User : ${APP_USR}")
                 echo("App Password : ${APP_PSW}")
+                sh('echo "App Password : $APP_PSW" > "rahasia.txt"')
             }
         }
         stage("Test") {
