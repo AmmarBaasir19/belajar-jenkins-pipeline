@@ -3,6 +3,10 @@ pipeline {
     tools {
         jdk "JDK11"
     }
+    environment {
+        AUTHOR = "Ammar Khaq Baasir",
+        EMAIL = "ammarbaasir19@gmail.com"
+    }
     stages {
         stage("Build") {
             agent {
@@ -30,6 +34,8 @@ pipeline {
                 }
             }
             steps {
+                echo("Author ${AUTHOR}")
+                echo("Email ${EMAIL}")
                 echo("Start Test")
                 sh("./mvnw test")
                 echo("Finish Test")
