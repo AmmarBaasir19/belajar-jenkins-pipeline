@@ -4,7 +4,7 @@ pipeline {
         jdk "JDK11"
     }
     environment {
-        AUTHOR = "Ammar Khaq Baasir",
+        AUTHOR = "Ammar Khaq Baasir"
         EMAIL = "ammarbaasir19@gmail.com"
     }
     stages {
