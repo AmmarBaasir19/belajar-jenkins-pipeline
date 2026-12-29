@@ -8,6 +8,9 @@ pipeline {
         EMAIL = "ammarbaasir19@gmail.com"
         APP = credentials("ammar_rahasia")
     }
+    triggers {
+        cron("*/5 * * * *")
+    }
     options {
         disableConcurrentBuilds()
         timeout(time: 10, unit: 'MINUTES')
