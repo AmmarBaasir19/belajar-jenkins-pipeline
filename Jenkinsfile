@@ -6,22 +6,7 @@ pipeline {
     environment {
         AUTHOR = "Ammar Khaq Baasir"
         EMAIL = "ammarbaasir19@gmail.com"
-    }
-    stages {
-        stage("Prepare") {
-            environment {
-                APP = credentials("ammar_rahasia")
-            }
-            agent {
-                node {
-                    label "linux && java21"
-                }
-            }
-            steps {
-                echo("App User : ${APP_USR}")
-                echo("App Password : ${APP_PSW}")
-            }
-        }
+        APP = credentials("ammar_rahasia")
     }
     stages {
         stage("Build") {
@@ -41,6 +26,8 @@ pipeline {
                 echo("Start Build")
                 sh("./mvnw clean compile test-compile")
                 echo("Finish Build")
+                echo("App User : ${APP_USR}")
+                echo("App Password : ${APP_PSW}")
             }
         }
         stage("Test") {
