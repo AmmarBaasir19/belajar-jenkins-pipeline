@@ -8,6 +8,22 @@ pipeline {
         EMAIL = "ammarbaasir19@gmail.com"
     }
     stages {
+        stage("Prepare") {
+            environment {
+                APP = credentials("ammar_rahasia")
+            }
+            agent {
+                node {
+                    label "linux && java21"
+                }
+            }
+            steps {
+                echo("App User : ${APP_USR}")
+                echo("App Password : ${APP_PSW}")
+            }
+        }
+    }
+    stages {
         stage("Build") {
             agent {
                 node {
