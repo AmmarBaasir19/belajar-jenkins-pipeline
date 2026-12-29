@@ -8,6 +8,10 @@ pipeline {
         EMAIL = "ammarbaasir19@gmail.com"
         APP = credentials("ammar_rahasia")
     }
+    options {
+        disableConcurrentBuilds()
+        timeout(time: 10, unit: 'MINUTES')
+    }
     stages {
         stage("Build") {
             agent {
